@@ -1,0 +1,76 @@
+{
+  "name": "effect-poppy",
+  "version": "0.1.0",
+  "description": "Effect 4 HTTP middleware for Personal Agent Protocol (Poppy 1.0) discovery and RFC 9728 OAuth protected resource metadata",
+  "keywords": [
+    "effect",
+    "http-router",
+    "middleware",
+    "rfc9728",
+    "mcp",
+    "http",
+    "poppy",
+    "personal-agent-protocol",
+    "oauth",
+    "well-known"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/switchfrog/effect-poppy.git"
+  },
+  "homepage": "https://github.com/switchfrog/effect-poppy#readme",
+  "bugs": "https://github.com/switchfrog/effect-poppy/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm,cjs --dts --clean",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.spec.ts",
+    "conformance": "node scripts/conformance.ts",
+    "verify:package": "npm run build && node scripts/pack.ts"
+  },
+  "dependencies": {
+    "poppy-core": "^0.1.0"
+  },
+  "peerDependencies": {
+    "effect": "^4.2.1"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@effect/platform-node": "4.2.1",
+    "@types/node": "26.6.12",
+    "effect": "4.2.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261217.1",
+    "publint": "0.3.25",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2"
+  }
+}

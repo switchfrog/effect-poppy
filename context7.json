@@ -1,0 +1,12 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "effect-poppy",
+  "description": "Effect 4 HttpRouter middleware for Personal Agent Protocol (Poppy 1.0) discovery and RFC 9728 OAuth protected resource metadata.",
+  "excludeFolders": ["tests", "scripts", "consumer", ".github", "dist", "node_modules"],
+  "excludeFiles": ["LICENSE", "package-lock.json"],
+  "rules": [
+    "Target Effect 4 (effect@^4.2.1) and import HttpRouter from effect/http/HttpRouter, never @effect/platform.",
+    "Unwrap poppy(options) at startup (Effect.runSync or Layer.unwrap) and install it with HttpRouter.middleware(withPoppy, { global: true }).",
+    "Allowlist exact public hosts in PoppyOptions and never put secrets in published discovery declarations."
+  ]
+}
