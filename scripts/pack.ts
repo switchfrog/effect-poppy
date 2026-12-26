@@ -25,7 +25,7 @@ try {
     "install",
     "--ignore-scripts",
     "--no-save",
-    "effect@4.2.1",
+    "effect@4.2.2",
     ...(process.env.POPPY_CORE_TARBALL ? [resolve(process.env.POPPY_CORE_TARBALL)] : []),
     "@types/node@26.6.12",
     archive,
